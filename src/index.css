@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Futuristic Cyberpunk Design System - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Cyberpunk Base Colors */
+    --background: 240 10% 3.9%;  /* Deep dark blue-black */
+    --foreground: 180 100% 90%;  /* Cyan-white text */
+
+    /* Card System */
+    --card: 240 10% 6%;  /* Slightly lighter dark */
+    --card-foreground: 180 100% 90%;
+    --card-border: 180 100% 50%;  /* Electric cyan border */
+
+    /* Popover */
+    --popover: 240 10% 8%;
+    --popover-foreground: 180 100% 90%;
+
+    /* Primary - Electric Cyan */
+    --primary: 180 100% 50%;  /* Electric cyan */
+    --primary-foreground: 240 10% 3.9%;
+    --primary-glow: 180 100% 70%;
+
+    /* Secondary - Neon Green */
+    --secondary: 120 100% 50%;  /* Neon green */
+    --secondary-foreground: 240 10% 3.9%;
+    --secondary-glow: 120 100% 70%;
+
+    /* Muted - Darker variants */
+    --muted: 240 5% 15%;
+    --muted-foreground: 180 20% 70%;
+
+    /* Accent - Purple */
+    --accent: 280 100% 70%;  /* Electric purple */
+    --accent-foreground: 240 10% 3.9%;
+    --accent-glow: 280 100% 80%;
+
+    /* Warning/Destructive - Electric Red */
+    --destructive: 0 100% 60%;
+    --destructive-foreground: 240 10% 3.9%;
+
+    /* Border and Input */
+    --border: 180 50% 25%;  /* Subtle cyan border */
+    --input: 240 10% 8%;
+    --ring: 180 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(180 100% 50%) 0%, hsl(280 100% 70%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(120 100% 50%) 0%, hsl(180 100% 50%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(240 10% 6%) 0%, hsl(240 15% 8%) 100%);
+    --gradient-hero: radial-gradient(ellipse at center, hsl(180 100% 50% / 0.1) 0%, transparent 70%);
+
+    /* Shadows */
+  /* reduced glow intensities for a more professional tone */
+  --shadow-glow: 0 0 14px hsl(var(--primary) / 0.28);
+  --shadow-glow-secondary: 0 0 12px hsl(var(--secondary) / 0.22);
+  --shadow-glow-accent: 0 0 12px hsl(var(--accent) / 0.22);
+    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.5);
+
+    /* Animations */
+    --transition-glow: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.2s ease-out;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+  @apply bg-background text-foreground;
+  /* Use Rajdhani as the default body font; headings are Orbitron */
+  font-family: 'Rajdhani', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: 
+      radial-gradient(circle at 20% 80%, hsl(180 100% 50% / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(280 100% 70% / 0.08) 0%, transparent 50%),
+      linear-gradient(180deg, transparent 0%, hsl(240 10% 3.9%) 100%);
+    overflow-x: hidden;
+  }
+
+  /* Glow effects */
+  .glow {
+    box-shadow: var(--shadow-glow);
+    transition: var(--transition-glow);
+  }
+
+  .glow:hover {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.8);
+  }
+
+  .glow-secondary {
+    box-shadow: var(--shadow-glow-secondary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--shadow-glow-accent);
+  }
+
+  /* Orbitron display font for hero/title styling */
+  .font-orbitron {
+    font-family: 'Orbitron', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  }
+
+  /* default monospace utility mapped to Rajdhani for overall copy consistency */
+  .font-mono {
+    font-family: 'Rajdhani', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  }
+
+  /* Ensure headings use Orbitron by default */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  }
+
+  /* Matrix-like scrolling animation */
+  .matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent 79px, hsl(180 100% 50% / 0.03) 81px, transparent 82px);
+    background-size: 81px 100%;
+    animation: matrix-scroll 20s linear infinite;
+  }
+
+  @keyframes matrix-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(81px); }
+  }
+
+  /* Holographic card effect */
+  .holographic {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--card-border) / 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .holographic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(180 100% 50% / 0.1), transparent);
+    transition: left 0.5s;
+  }
+
+  .holographic:hover::before {
+    left: 100%;
+  }
+
+  /* Terminal cursor */
+  .cursor::after {
+    content: '▊';
+    color: hsl(var(--primary));
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+}
+
+/* Sci‑Fi dark-mode enhancements and UI animations */
+@layer base {
+  :root {
+    --bg-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.8' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  /* global smoothing for UI transitions */
+  * {
+    transition: background-color 220ms var(--transition-smooth), color 220ms var(--transition-smooth), box-shadow 220ms var(--transition-smooth), transform 220ms var(--transition-smooth);
+  }
+
+  /* refined background: deep vignette + subtle noise */
+  body {
+    background-image:
+      radial-gradient(1200px 600px at 10% 10%, rgba(16,24,39,0.35), transparent 25%),
+      radial-gradient(900px 450px at 90% 90%, rgba(2,6,23,0.25), transparent 30%),
+      linear-gradient(180deg, hsl(240 10% 3.2%) 0%, hsl(240 10% 2.4%) 100%),
+      var(--bg-noise);
+    background-color: hsl(240 10% 3.9%);
+    background-attachment: fixed;
+    background-blend-mode: overlay, multiply, normal;
+    color: hsl(var(--foreground));
+  }
+
+  /* section containers get subtle entrance and spacing rhythm */
+  .section {
+    padding: 3.25rem 1.5rem;
+    will-change: transform, opacity;
+  }
+
+  /* Neon accent utilities */
+  .neon-accent {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 8px hsl(var(--primary) / 0.45), 0 0 24px hsl(var(--primary) / 0.12);
+  }
+
+  .neon-outline {
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.35), inset 0 0 18px hsl(var(--primary) / 0.06);
+  }
+
+  /* Buttons and interactive elements */
+  .btn-neon {
+    border: 1px solid hsl(var(--primary) / 0.18);
+    background: linear-gradient(180deg, hsl(240 10% 6% / 0.6), transparent 100%);
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    color: hsl(var(--primary-foreground));
+  }
+
+  .btn-neon:hover, .btn-neon:focus {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 6px 30px hsl(var(--primary) / 0.28), 0 0 48px hsl(var(--primary) / 0.12);
+  }
+
+  /* Holographic card refinement: subtle lift and glow on hover */
+  .holographic {
+    transition: transform 360ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms ease, border-color 260ms ease;
+  }
+
+  .holographic:hover {
+    transform: translateY(-6px) scale(1.005);
+    box-shadow: 0 12px 48px rgba(0,0,0,0.6), 0 0 28px hsl(var(--primary) / 0.06);
+    border-color: hsl(var(--primary) / 0.35);
+  }
+
+  /* subtle micro-animations used across the site */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes floatSlow {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+  }
+
+  @keyframes glowPulse {
+    0% { box-shadow: 0 0 8px hsl(var(--primary) / 0.18); }
+    50% { box-shadow: 0 0 20px hsl(var(--primary) / 0.28); }
+    100% { box-shadow: 0 0 8px hsl(var(--primary) / 0.18); }
+  }
+
+  @keyframes zoomPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  .animate-fade-in-up { animation: fadeInUp 700ms cubic-bezier(.2,.9,.2,1) both; }
+  .animate-slide-in-right { animation: slideInRight 650ms cubic-bezier(.2,.9,.2,1) both; }
+  .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+  .animate-glow-pulse { animation: glowPulse 2.8s ease-in-out infinite; }
+  .animate-zoom-pulse { animation: zoomPulse 6s ease-in-out infinite; }
+
+  /* utility: tightened heading tracking when using Orbitron */
+  .tracking-tight-orbit {
+    letter-spacing: -0.03em;
+  }
+
+  /* accessibility: reduce motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+}
